@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Motoparts - Vente de pièces motocycles</title>
+    <link rel="icon" href="logo3.png" type="image/png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+      :root {
+        --primary-color: #e63946;
+        --secondary-color: #1d3557;
+        --accent-color: #f1faee;
+        --dark-color: #121212;
+        --light-color: #f8f9fa;
+      }
+      
+      body { 
+        padding-top: 70px; 
+        background-color: var(--light-color);
+      }
+      
+      .hero { 
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                   url('https://motocarscustom.com/wp-content/uploads/2022/10/pic3.jpg') center/cover no-repeat; 
+        color: white; 
+      }
+      
+      .card-img-top { 
+        height: 200px; 
+        object-fit: cover; 
+        transition: transform 0.3s ease;
+      }
+      
+      .card:hover .card-img-top {
+        transform: scale(1.05);
+      }
+      
+      .badge-stock { 
+        position: absolute; 
+        top: 10px; 
+        right: 10px; 
+        z-index: 1;
+      }
+      
+      .offcanvas-cart { 
+        width: 360px; 
+      }
+      
+      .navbar-brand {
+        font-weight: bold;
+        color: var(--primary-color) !important;
+      }
+      
+      .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+      
+      .btn-primary:hover {
+        background-color: #c1121f;
+        border-color: #c1121f;
+      }
+      
+      .btn-outline-primary {
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+      
+      .btn-outline-primary:hover {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+      
+      .category-btn.active {
+        background-color: var(--secondary-color);
+        color: white;
+        border-color: var(--secondary-color);
+      }
+      
+      .feature-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+      
+      .section-title {
+        position: relative;
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+      }
+      
+      .section-title:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: var(--primary-color);
+      }
+      
+      .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+      }
+      
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      
+      footer {
+        background-color: var(--dark-color) !important;
+      }
+      
+      .brands-section img {
+        filter: grayscale(100%);
+        transition: filter 0.3s ease;
+      }
+      
+      .brands-section img:hover {
+        filter: grayscale(0%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="logo3.png" alt="Motoparts" width="30" height="30" class="d-inline-block align-text-top me-2">
+          Motoparts
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="produits.html">Pièces</a></li>
+            <li class="nav-item"><a class="nav-link" href="marques.html">Marques</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center">
+            <button class="btn btn-outline-light me-2" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+              <i class="bi bi-cart3"></i> <span id="cartCount" class="badge bg-danger ms-1">0</span>
+            </button>
+            <a class="btn btn-primary" href="login.html">Se connecter</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero py-5 mb-5">
+      <div class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-4">Pièces et accessoires pour votre moto</h1>
+            <p class="lead mb-4">Large choix de pièces détachées, accessoires et équipements pour toutes les marques de motos. Qualité garantie, livraison rapide et paiement sécurisé.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="produits.html" class="btn btn-lg btn-warning">Voir les pièces</a>
+              <a href="marques.html" class="btn btn-lg btn-outline-light">Nos marques</a>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center mt-4 mt-lg-0">
+            <img src="https://cdn.pixabay.com/photo/2017/07/31/17/28/motorcycle-2561225_1280.jpg" alt="Moto" class="img-fluid rounded shadow">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mb-5">
+      <!-- Features Section -->
+      <section class="mb-5">
+        <div class="row text-center">
+          <div class="col-md-4 mb-4">
+            <div class="feature-icon">
+              <i class="bi bi-truck"></i>
+            </div>
+            <h3>Livraison Rapide</h3>
+            <p>Expédition sous 24h pour toutes les commandes passées avant 16h.</p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="feature-icon">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h3>Garantie 2 Ans</h3>
+            <p>Toutes nos pièces sont garanties 2 ans contre les défauts de fabrication.</p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="feature-icon">
+              <i class="bi bi-headset"></i>
+            </div>
+            <h3>Support Expert</h3>
+            <p>Notre équipe technique est à votre écoute pour vous conseiller.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Products Section -->
+      <section class="mb-5">
+        <h2 class="section-title">Produits Populaires</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card">
+              <div class="position-relative overflow-hidden">
+                <img src="https://www.bremboparts.com/fr/media/page/images/1920-1920-fix/e7610f5c-a18c-4a41-b84b-d496196e342d" class="card-img-top" alt="Plaquette de frein">
+                <span class="badge bg-success badge-stock">En stock</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Plaquette de frein Brembo</h5>
+                <p class="card-text text-muted small">Plaquettes compatibles avec plusieurs modèles. Haute performance.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <strong>199,00 MAD</strong>
+                  <button class="btn btn-sm btn-primary" onclick="addToCart(1,1)"><i class="bi bi-cart-plus"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card">
+              <div class="position-relative overflow-hidden">
+                <img src="https://www.moto24h.com/media/wysiwyg/images-produits-generiques/filtre-huile-std.jpg" class="card-img-top" alt="Filtre à huile">
+                <span class="badge bg-success badge-stock">En stock</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Filtre à huile</h5>
+                <p class="card-text text-muted small">Filtre haute performance pour une protection optimale du moteur.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <strong>79,00 MAD</strong>
+                  <button class="btn btn-sm btn-primary" onclick="addToCart(2,1)"><i class="bi bi-cart-plus"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card">
+              <div class="position-relative overflow-hidden">
+                <img src="https://wonderfulengineering.com/wp-content/uploads/2021/07/10-best-spark-plugs-for-Toyota-Camry-2.jpg" class="card-img-top" alt="Bougie d'allumage">
+                <span class="badge bg-success badge-stock">En stock</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Bougie d'allumage</h5>
+                <p class="card-text text-muted small">Bougie longue durée pour une combustion optimale.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <strong>24,99 MAD</strong>
+                  <button class="btn btn-sm btn-primary" onclick="addToCart(3,1)"><i class="bi bi-cart-plus"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card">
+              <div class="position-relative overflow-hidden">
+                <img src="https://www.dafy-moto.com/images/product/high/kit-chaine-regina-95y060081-regzra-1.jpg" class="card-img-top" alt="Chaîne transmission">
+                <span class="badge bg-success badge-stock">En stock</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Chaîne transmission</h5>
+                <p class="card-text text-muted small">Chaîne renforcée 520 pour une transmission optimale.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <strong>349,00 MAD</strong>
+                  <button class="btn btn-sm btn-primary" onclick="addToCart(4,1)"><i class="bi bi-cart-plus"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="produits.html" class="btn btn-outline-primary">Voir tous les produits</a>
+        </div>
+      </section>
+
+      <!-- Brands Section -->
+      <section class="mb-5">
+        <h2 class="section-title">Nos Marques Partenaires</h2>
+        <div class="row brands-section g-4 align-items-center">
+          <div class="col-6 col-md-3 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Brembo_logo.svg/2560px-Brembo_logo.svg.png" alt="Brembo" class="img-fluid" style="max-height: 60px;">
+          </div>
+          <div class="col-6 col-md-3 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/fr/thumb/3/3a/Logo_Michelin.svg/1200px-Logo_Michelin.svg.png" alt="Michelin" class="img-fluid" style="max-height: 60px;">
+          </div>
+          <div class="col-6 col-md-3 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Castrol_logo.svg/2560px-Castrol_logo.svg.png" alt="Castrol" class="img-fluid" style="max-height: 60px;">
+          </div>
+          <div class="col-6 col-md-3 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Yamaha_Motor_Logo.svg/2560px-Yamaha_Motor_Logo.svg.png" alt="Yamaha" class="img-fluid" style="max-height: 60px;">
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="marques.html" class="btn btn-outline-primary">Découvrir toutes nos marques</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h5>Motoparts</h5>
+            <p>Votre spécialiste en pièces détachées et accessoires moto depuis 2010. Qualité, expertise et service client au cœur de notre métier.</p>
+          </div>
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h5>Liens rapides</h5>
+            <ul class="list-unstyled">
+              <li><a href="index.html" class="text-white text-decoration-none">Accueil</a></li>
+              <li><a href="produits.html" class="text-white text-decoration-none">Produits</a></li>
+              <li><a href="marques.html" class="text-white text-decoration-none">Marques</a></li>
+              <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Contact</h5>
+            <ul class="list-unstyled">
+              <li><i class="bi bi-geo-alt me-2"></i>12 Rue de Mohammed V, Agadir</li>
+              <li><i class="bi bi-telephone me-2"></i>+212 6 00 00 00 00</li>
+              <li><i class="bi bi-envelope me-2"></i>contact@motoparts.ma</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+          <div>&copy; <span id="year"></span> Motoparts. Tous droits réservés.</div>
+          <div>
+            <a href="#" class="text-white text-decoration-none me-3">Mentions légales</a>
+            <a href="#" class="text-white text-decoration-none">Politique de confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="cartCanvas">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Panier</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div id="cartItems" class="mb-3 flex-grow-1 overflow-auto"></div>
+        <div class="border-top pt-3">
+          <div class="d-flex justify-content-between mb-2"><strong>Total :</strong><strong id="cartTotal">0.00 MAD</strong></div>
+          <button class="btn btn-success w-100 mb-2" id="checkoutBtn">Commander</button>
+          <button class="btn btn-outline-secondary w-100" id="clearCartBtn">Vider le panier</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Données des produits
+      const products = [
+        { id: 1, title: 'Plaquette de frein moto brembo', category: 'frein', price: 199.0, stock: 12, img: 'https://www.bremboparts.com/fr/media/page/images/1920-1920-fix/e7610f5c-a18c-4a41-b84b-d496196e342d', desc: 'Plaquettes compatibles avec plusieurs modèles.' },
+        { id: 2, title: 'Filtre à huile', category: 'entretien', price: 79.0 , stock: 50, img: 'https://www.moto24h.com/media/wysiwyg/images-produits-generiques/filtre-huile-std.jpg', desc: 'Filtre haute performance.' },
+        { id: 3, title: 'Bougie d\'allumage', category: 'moteur', price: 24.99, stock: 34, img: 'https://wonderfulengineering.com/wp-content/uploads/2021/07/10-best-spark-plugs-for-Toyota-Camry-2.jpg', desc: 'Bougie longue durée.' },
+        { id: 4, title: 'Chaîne transmission', category: 'moteur', price: 349.0, stock: 8, img: 'https://www.dafy-moto.com/images/product/high/kit-chaine-regina-95y060081-regzra-1.jpg', desc: 'Chaîne renforcée 520.' }
+      ];
+
+      // Fonction de formatage des prix
+      const fmt = v => v.toFixed(2) + ' MAD';
+
+      // Gestion du panier
+      function getCart(){ return JSON.parse(localStorage.getItem('cart') || '[]'); }
+      function saveCart(c){ localStorage.setItem('cart', JSON.stringify(c)); renderCart(); }
+
+      function addToCart(id, qty){
+        const p = products.find(x=>x.id===id);
+        if(!p || p.stock === 0) { alert('Produit indisponible'); return; }
+        const cart = getCart();
+        const item = cart.find(i=>i.id===id);
+        if(item) item.qty += qty; else cart.push({ id, qty });
+        saveCart(cart);
+        updateCartCount();
+        
+        // Afficher une notification toast
+        const toastEl = document.createElement('div');
+        toastEl.className = 'toast align-items-center text-white bg-success border-0 position-fixed bottom-0 end-0 m-3';
+        toastEl.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body">
+              Produit ajouté au panier
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+          </div>
+        `;
+        document.body.appendChild(toastEl);
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+        setTimeout(() => { document.body.removeChild(toastEl); }, 3000);
+      }
+
+      function renderCart(){
+        const container = document.getElementById('cartItems'); container.innerHTML = '';
+        const cart = getCart();
+        if(cart.length === 0) { 
+          container.innerHTML = '<p class="text-center text-muted">Votre panier est vide.</p>'; 
+          document.getElementById('cartTotal').innerText = fmt(0); 
+          return; 
+        }
+        let total = 0;
+        cart.forEach(ci => {
+          const p = products.find(x=>x.id===ci.id);
+          const row = document.createElement('div'); row.className = 'd-flex mb-3 align-items-center';
+          row.innerHTML = `
+            <img src="${p.img}" style="width:64px;height:48px;object-fit:cover;" class="me-2 rounded">
+            <div class="flex-grow-1">
+              <div><strong>${p.title}</strong></div>
+              <small>${fmt(p.price)} x ${ci.qty}</small>
+            </div>
+            <div class="text-end">
+              <div>${fmt(p.price * ci.qty)}</div>
+              <div class="mt-1">
+                <button class="btn btn-sm btn-outline-secondary me-1" onclick="changeQty(${p.id}, -1)">-</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${p.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(row);
+          total += p.price * ci.qty;
+        });
+        document.getElementById('cartTotal').innerText = fmt(total);
+      }
+
+      function changeQty(id, delta){
+        const cart = getCart();
+        const item = cart.find(i=>i.id===id);
+        if(!item) return;
+        item.qty += delta;
+        if(item.qty <= 0) {
+          const idx = cart.findIndex(i=>i.id===id); cart.splice(idx,1);
+        }
+        saveCart(cart); updateCartCount();
+      }
+
+      document.getElementById('clearCartBtn').addEventListener('click', ()=>{ 
+        if(confirm('Voulez-vous vraiment vider votre panier ?')) {
+          localStorage.removeItem('cart'); 
+          renderCart(); 
+          updateCartCount(); 
+        }
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+        const cart = getCart(); 
+        if(cart.length===0){ 
+          alert('Votre panier est vide'); 
+          return; 
+        }
+        alert('Merci pour votre commande ! Vous serez redirigé vers la page de paiement.');
+        localStorage.removeItem('cart'); 
+        renderCart(); 
+        updateCartCount();
+        const off = bootstrap.Offcanvas.getInstance(document.getElementById('cartCanvas')); 
+        off.hide();
+      });
+
+      function updateCartCount(){ 
+        const c = getCart().reduce((s,i)=>s+i.qty,0); 
+        document.getElementById('cartCount').innerText = c; 
+      }
+
+      // Initialisation
+      document.getElementById('year').innerText = new Date().getFullYear();
+      renderCart(); 
+      updateCartCount();
+    </script>
+  </body>
+</html>

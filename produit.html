@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Même en-tête que index.html -->
+  </head>
+  <body>
+    <!-- Même navigation que index.html -->
+    
+    <main class="container my-5">
+      <h1 class="mb-4">Nos Produits</h1>
+      
+      <!-- Filtres et recherche -->
+      <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+          <input id="searchInput" type="search" class="form-control" placeholder="Rechercher une pièce, marque ou référence...">
+        </div>
+        <div class="col-md-6 text-md-end mt-2 mt-md-0">
+          <div class="btn-group" role="group">
+            <button class="btn btn-outline-secondary category-btn active" onclick="filterBy('all')">Tout</button>
+            <button class="btn btn-outline-secondary category-btn" onclick="filterBy('moteur')">Moteur</button>
+            <button class="btn btn-outline-secondary category-btn" onclick="filterBy('frein')">Frein</button>
+            <button class="btn btn-outline-secondary category-btn" onclick="filterBy('entretien')">Entretien</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Grille de produits -->
+      <div id="productGrid" class="row g-4">
+        <!-- Les produits seront chargés ici via JavaScript -->
+      </div>
+    </main>
+    
+    <!-- Même footer que index.html -->
+    
+    <!-- Scripts JavaScript pour la gestion des produits -->
+  </body>
+</html>
